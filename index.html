@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Underground Rap</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">4K</div>
+        <nav class="nav">
+            <a href="#">Туры</a>
+            <a href="#">Музыка</a>
+            <a href="#">Мерч</a>
+            <a href="#">Видео</a>
+            <a href="#">Контакты</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <img src="fon.jpeg" alt="background image" class="hero-img">
+        <div class="hero-text">
+            <h1>Матовый</h1>
+            <button class="btn">Cлушать</button>
+        </div>
+    </section>
+
+<section class="music-section">
+    <h2>Музыка</h2>
+
+    <div class="player">
+        <div class="player-cover"></div>
+
+        <div class="player-info">
+            <div class="track-title">4K – Милиция</div>
+
+            <audio id="audio" src="4K_-_Miliciya_73692407.mp3"></audio>
+
+            <div class="controls">
+                <button id="playBtn" class="control-btn">▶</button>
+                <button id="pauseBtn" class="control-btn">⏸</button>
+            </div>
+
+            <input type="range" id="seekBar" value="0" class="seekbar">
+        </div>
+    </div>
+</section>
+
+    <footer class="footer">
+        © 2025 Underground Rap
+    </footer>
+
+<script>
+    const audio = document.getElementById("audio");
+    const playBtn = document.getElementById("playBtn");
+    const pauseBtn = document.getElementById("pauseBtn");
+    const seekBar = document.getElementById("seekBar");
+
+    playBtn.onclick = () => audio.play();
+    pauseBtn.onclick = () => audio.pause();
+
+    audio.addEventListener("timeupdate", () => {
+        seekBar.value = (audio.currentTime / audio.duration) * 100;
+    });
+
+    seekBar.addEventListener("input", () => {
+        audio.currentTime = audio.duration * (seekBar.value / 100);
+    });
+</script>
+
+    
+</body>
+</html>
